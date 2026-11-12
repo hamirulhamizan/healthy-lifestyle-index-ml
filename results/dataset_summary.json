@@ -1,0 +1,85 @@
+{
+  "source_records": 1000000,
+  "source_date_range": "2023-01-01 to 2025-09-26",
+  "excluded_after_2024": 269000,
+  "records": 731000,
+  "users": 999,
+  "days": 731,
+  "records_per_day": 1000,
+  "records_per_user_mean": 731.7,
+  "records_per_user_min": 651,
+  "records_per_user_max": 810,
+  "user_day_pairs": 462300,
+  "max_records_same_user_same_day": 9,
+  "workout_none": 104541,
+  "other_missing": {},
+  "duplicate_rows": 0,
+  "versions_this_run": {
+    "python": "3.14.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10"
+  },
+  "healthy_n": 352582,
+  "healthy_pct": 48.23,
+  "split_info": {
+    "record-level": {
+      "n_train": 438600,
+      "n_val": 146200,
+      "n_test": 146200,
+      "healthy_pct_test": 48.337209302325576
+    },
+    "user-level": {
+      "users_train": 599,
+      "users_val": 200,
+      "users_test": 200,
+      "n_train": 437318,
+      "n_val": 146717,
+      "n_test": 146965,
+      "healthy_pct_test": 48.29245058347226
+    },
+    "temporal": {
+      "train_dates": "01 January 2023 to 14 March 2024",
+      "val_dates": "15 March 2024 to 07 August 2024",
+      "test_dates": "08 August 2024 to 31 December 2024",
+      "n_train": 439000,
+      "n_val": 146000,
+      "n_test": 146000,
+      "healthy_pct_test": 48.456849315068496
+    }
+  },
+  "rf_params": {
+    "record-level": {
+      "n_estimators": 100,
+      "min_samples_split": 5,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "max_depth": 20,
+      "bootstrap": true
+    },
+    "user-level": {
+      "n_estimators": 100,
+      "min_samples_split": 5,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "max_depth": 20,
+      "bootstrap": true
+    },
+    "temporal": {
+      "n_estimators": 100,
+      "min_samples_split": 5,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "max_depth": 20,
+      "bootstrap": true
+    }
+  },
+  "rf_cv": {
+    "record-level": 93.5924912600699,
+    "user-level": 93.52338095260077,
+    "temporal": 93.43583902809415
+  },
+  "runtime_minutes": 69.7
+}

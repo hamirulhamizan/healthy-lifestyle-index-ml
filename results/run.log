@@ -1,0 +1,67 @@
+﻿{
+  "source_records": 1000000,
+  "source_date_range": "2023-01-01 to 2025-09-26",
+  "excluded_after_2024": 269000,
+  "records": 731000,
+  "users": 999,
+  "days": 731,
+  "records_per_day": 1000,
+  "records_per_user_mean": 731.7,
+  "records_per_user_min": 651,
+  "records_per_user_max": 810,
+  "user_day_pairs": 462300,
+  "max_records_same_user_same_day": 9,
+  "workout_none": 104541,
+  "other_missing": {},
+  "duplicate_rows": 0,
+  "versions_this_run": {
+    "python": "3.14.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10"
+  }
+}
+Healthy: 352,582 (48.23%)  [original notebook: 352,582]
+
+== SPLIT: record-level ==
+   RF tuned (409s): {'n_estimators': 100, 'min_samples_split': 5, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': 20, 'bootstrap': True}  CV acc 93.59%
+   Logistic Regression        test acc  99.97%  AUC 1.0000  Brier 0.0021  logloss 0.0091  (2s)
+   Random Forest (untuned)    test acc  94.85%  AUC 0.9915  Brier 0.0474  logloss 0.1728  (86s)
+   XGBoost                    test acc  97.88%  AUC 0.9985  Brier 0.0214  logloss 0.0826  (8s)
+   CatBoost                   test acc  99.45%  AUC 0.9999  Brier 0.0094  logloss 0.0385  (116s)
+   Multi-Layer Perceptron     test acc  99.72%  AUC 1.0000  Brier 0.0020  logloss 0.0062  (676s)
+   Random Forest (tuned)      test acc  94.76%  AUC 0.9913  Brier 0.0482  logloss 0.1755  (70s)
+   {'n_train': 438600, 'n_val': 146200, 'n_test': 146200, 'healthy_pct_test': 48.337209302325576}
+
+== SPLIT: user-level ==
+   RF tuned (314s): {'n_estimators': 100, 'min_samples_split': 5, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': 20, 'bootstrap': True}  CV acc 93.52%
+   Logistic Regression        test acc  99.97%  AUC 1.0000  Brier 0.0021  logloss 0.0091  (1s)
+   Random Forest (untuned)    test acc  94.66%  AUC 0.9912  Brier 0.0478  logloss 0.1734  (71s)
+   XGBoost                    test acc  97.89%  AUC 0.9986  Brier 0.0214  logloss 0.0824  (6s)
+   CatBoost                   test acc  99.45%  AUC 0.9999  Brier 0.0092  logloss 0.0382  (99s)
+   Multi-Layer Perceptron     test acc  99.76%  AUC 1.0000  Brier 0.0017  logloss 0.0054  (612s)
+   Random Forest (tuned)      test acc  94.62%  AUC 0.9910  Brier 0.0484  logloss 0.1757  (70s)
+   {'users_train': 599, 'users_val': 200, 'users_test': 200, 'n_train': 437318, 'n_val': 146717, 'n_test': 146965, 'healthy_pct_test': 48.29245058347226}
+
+== SPLIT: temporal ==
+   RF tuned (317s): {'n_estimators': 100, 'min_samples_split': 5, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': 20, 'bootstrap': True}  CV acc 93.44%
+   Logistic Regression        test acc  99.97%  AUC 1.0000  Brier 0.0021  logloss 0.0090  (1s)
+   Random Forest (untuned)    test acc  94.87%  AUC 0.9916  Brier 0.0472  logloss 0.1721  (72s)
+   XGBoost                    test acc  97.83%  AUC 0.9985  Brier 0.0213  logloss 0.0819  (7s)
+   CatBoost                   test acc  99.43%  AUC 0.9999  Brier 0.0092  logloss 0.0380  (101s)
+   Multi-Layer Perceptron     test acc  99.62%  AUC 1.0000  Brier 0.0028  logloss 0.0090  (592s)
+   Random Forest (tuned)      test acc  94.78%  AUC 0.9914  Brier 0.0479  logloss 0.1747  (70s)
+   {'train_dates': '01 January 2023 to 14 March 2024', 'val_dates': '15 March 2024 to 07 August 2024', 'test_dates': '08 August 2024 to 31 December 2024', 'n_train': 439000, 'n_val': 146000, 'n_test': 146000, 'healthy_pct_test': 48.456849315068496}
+
+== SENSITIVITY (record-level split) ==
+   Original (Table 1 weights; threshold 0.5)    healthy  48.2%  agree 100.00%  kappa 1.000  LR 99.97%  RF 94.76%
+   Equal coefficients                           healthy  47.1%  agree  87.86%  kappa 0.757  LR 99.97%  RF 94.42%
+   Average heart rate removed                   healthy  48.9%  agree  88.52%  kappa 0.770  LR 99.98%  RF 95.48%
+   Average heart rate reversed (-0.15)          healthy  48.1%  agree  77.05%  kappa 0.540  LR 99.98%  RF 94.62%
+   Threshold 0.45                               healthy  63.5%  agree  84.72%  kappa 0.697  LR 99.98%  RF 94.88%
+   Threshold 0.55                               healthy  33.1%  agree  84.84%  kappa 0.693  LR 99.98%  RF 94.87%
+   Median split                                 healthy  50.0%  agree  98.23%  kappa 0.965  LR 99.98%  RF 94.73%
+
+Done in 69.7 min -> reviewer_results\placeholder_values.md
