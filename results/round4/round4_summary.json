@@ -1,0 +1,17 @@
+{
+  "label_agreement": {
+    "record-level": {
+      "test_label_differs_pct": 1.6073871409028728,
+      "healthy_pct_test": 49.944596443228455
+    },
+    "user-level": {
+      "test_label_differs_pct": 3.7396659068485696,
+      "healthy_pct_test": 44.55278467662369
+    },
+    "temporal": {
+      "test_label_differs_pct": 0.019863013698630135,
+      "healthy_pct_test": 48.43698630136986
+    }
+  },
+  "runtime_minutes": 72.7
+}

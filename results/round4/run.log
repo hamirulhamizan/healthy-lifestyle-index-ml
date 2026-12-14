@@ -1,0 +1,29 @@
+records 731,000; healthy (full-sample label) 352,582
+  [A: record-level, full-sample label] Logistic Regression        acc  99.97  AUC 1.0000  Brier 0.0021  ECE 0.0073  (2s)
+  [A: record-level, full-sample label] Random Forest (untuned)    acc  94.85  AUC 0.9915  Brier 0.0474  ECE 0.0748  (99s)
+  [A: record-level, full-sample label] XGBoost                    acc  97.88  AUC 0.9985  Brier 0.0214  ECE 0.0415  (8s)
+  [A: record-level, full-sample label] CatBoost                   acc  99.45  AUC 0.9999  Brier 0.0094  ECE 0.0259  (131s)
+  [A: record-level, full-sample label] Multi-Layer Perceptron     acc  99.72  AUC 1.0000  Brier 0.0020  ECE 0.0027  (736s)
+  [A: record-level, full-sample label] Random Forest (tuned)      acc  94.76  AUC 0.9913  Brier 0.0482  ECE 0.0761  (77s)
+== record-level: test labels differing from full-sample label: 1.607%
+  [B: record-level, training-only label] Logistic Regression        acc  99.99  AUC 1.0000  Brier 0.0022  (2s)
+  [B: record-level, training-only label] Random Forest (untuned)    acc  94.86  AUC 0.9916  Brier 0.0473  (77s)
+  [B: record-level, training-only label] XGBoost                    acc  97.85  AUC 0.9985  Brier 0.0214  (7s)
+  [B: record-level, training-only label] CatBoost                   acc  99.42  AUC 0.9999  Brier 0.0093  (105s)
+  [B: record-level, training-only label] Multi-Layer Perceptron     acc  99.77  AUC 1.0000  Brier 0.0016  (728s)
+  [B: record-level, training-only label] Random Forest (tuned)      acc  94.74  AUC 0.9914  Brier 0.0481  (77s)
+== user-level: test labels differing from full-sample label: 3.740%
+  [B: user-level, training-only label] Logistic Regression        acc  99.98  AUC 1.0000  Brier 0.0021  (3s)
+  [B: user-level, training-only label] Random Forest (untuned)    acc  94.74  AUC 0.9912  Brier 0.0474  (83s)
+  [B: user-level, training-only label] XGBoost                    acc  97.87  AUC 0.9985  Brier 0.0214  (7s)
+  [B: user-level, training-only label] CatBoost                   acc  99.45  AUC 0.9999  Brier 0.0093  (149s)
+  [B: user-level, training-only label] Multi-Layer Perceptron     acc  99.80  AUC 1.0000  Brier 0.0015  (1043s)
+  [B: user-level, training-only label] Random Forest (tuned)      acc  94.63  AUC 0.9910  Brier 0.0482  (76s)
+== temporal: test labels differing from full-sample label: 0.020%
+  [B: temporal, training-only label] Logistic Regression        acc  99.97  AUC 1.0000  Brier 0.0021  (1s)
+  [B: temporal, training-only label] Random Forest (untuned)    acc  94.89  AUC 0.9915  Brier 0.0472  (78s)
+  [B: temporal, training-only label] XGBoost                    acc  97.85  AUC 0.9985  Brier 0.0213  (6s)
+  [B: temporal, training-only label] CatBoost                   acc  99.43  AUC 0.9999  Brier 0.0092  (102s)
+  [B: temporal, training-only label] Multi-Layer Perceptron     acc  99.76  AUC 1.0000  Brier 0.0017  (661s)
+  [B: temporal, training-only label] Random Forest (tuned)      acc  94.79  AUC 0.9914  Brier 0.0478  (90s)
+Done in 72.7 min -> round4_results\round4_checks.csv
